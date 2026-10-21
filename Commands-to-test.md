@@ -22,3 +22,8 @@ ros2 launch sas_legged_client_window sas_legged_client_window_launch.py legged_r
 [ERROR] [sas_legged_client_window-1]: process has died [pid 1658137, exit code -6, cmd '/home/s55322jq/ros2_ws/install/sas_legged_client_window/lib/sas_legged_client_window/sas_legged_client_window --ros-args -r __node:=sas_legged_client_window --params-file /tmp/launch_params_8d5hsynn'].
 
 ```
+
+
+```shell
+ros2 run sas_legged_client_window sas_legged_client_window --ros-args -p legged_robot_prefix:=sas_g1/g1_1
+```
