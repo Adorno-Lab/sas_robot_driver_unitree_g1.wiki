@@ -1,3 +1,4 @@
+```shell
 cat > /tmp/fastdds_driver.xml <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <dds xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
@@ -31,6 +32,9 @@ EOF
 # Without this, the kernel caps the buffers at ~208 KB (lost on reboot)
 sudo sysctl -w net.core.wmem_max=8388608 net.core.rmem_max=8388608
 
+``shell
+
+```shell
 docker run -it --name=g1_low_level_driver --rm --network=host --ipc=host \
     --cap-add=SYS_NICE --ulimit rtprio=99 \
     --env=ROS_DOMAIN_ID=77 \
@@ -38,3 +42,4 @@ docker run -it --name=g1_low_level_driver --rm --network=host --ipc=host \
     --env=FASTRTPS_DEFAULT_PROFILES_FILE=/root/fastdds_driver.xml \
     sas_unitree_g1_jazzy_dev:latest \
     /bin/bash -ic "source /opt/ros/jazzy/setup.bash && ros2 launch sas_robot_driver_unitree_g1 start_low_level_driver.py domain_id:=0 network_interface:=eth0 low_level_thread_priority:=realtime; exec bash"
+```
