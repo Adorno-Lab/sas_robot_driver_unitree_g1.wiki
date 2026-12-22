@@ -43,3 +43,10 @@ docker run -it --name=g1_low_level_driver --rm --network=host --ipc=host \
     sas_unitree_g1_jazzy_dev:latest \
     /bin/bash -ic "source /opt/ros/jazzy/setup.bash && ros2 launch sas_robot_driver_unitree_g1 start_low_level_driver.py domain_id:=0 network_interface:=eth0 low_level_thread_priority:=realtime; exec bash"
 ```
+
+
+
+```shell
+echo -e "net.core.wmem_max=8388608\nnet.core.rmem_max=8388608" | sudo tee /etc/sysctl.d/60-dds-buffers.conf
+sudo sysctl --system
+```
